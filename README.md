@@ -44,6 +44,7 @@ open build/Tapstick.app
 
 - `scripts/dev.sh`: build and run your changes. It quits the running Tapstick first, since two copies would fight over the cursor. Back to the installed one: `pkill -x Tapstick; open /Applications/Tapstick.app`.
 - `--render-motion sheet.png`: a filmstrip of each tap motion, for tuning without clicking.
+- App icon: `scripts/icon/main.swift` draws it from the glove; the usage line at its top shows how to rebuild `Resources/AppIcon.icns`.
 - Drawings live in `Art/*.svg`. After changing one, run `swift scripts/gen-art.swift` to regenerate `Sources/Tapstick/ArtData.swift`.
 - `Tapstick --render-preview sheet.png`: every pointer and tap style at three click speeds, light and dark.
 - `Tapstick --export-sounds dir`: one WAV per sound (calm taps, then a fast burst).
