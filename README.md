@@ -33,6 +33,8 @@ open build/Tapstick.app
 
 ## Develop
 
+- `scripts/dev.sh`: build and run your changes. It quits the running Tapstick first, since two copies would fight over the cursor. Back to the installed one: `pkill -x Tapstick; open /Applications/Tapstick.app`.
+- `--render-motion sheet.png`: a filmstrip of each tap motion, for tuning without clicking.
 - Drawings live in `Art/*.svg`. After changing one, run `swift scripts/gen-art.swift` to regenerate `Sources/Tapstick/ArtData.swift`.
 - `Tapstick --render-preview sheet.png`: every pointer and tap style at three click speeds, light and dark.
 - `Tapstick --export-sounds dir`: one WAV per sound (calm taps, then a fast burst).
@@ -43,3 +45,9 @@ Share the entire screen, not a single window, so others see the pointer.
 ## Notes
 
 - Hiding the system cursor while another app is frontmost uses the private `SetsCursorInBackground` window-server property, as in [Quiet Pointer](https://github.com/quietapps/QuietPointer) (MIT).
+
+## Release
+
+1. Tag the commit as `vX.Y.Z` and push the tag.
+2. In [veridynn/homebrew-tap](https://github.com/veridynn/homebrew-tap), point `Formula/tapstick.rb` at the new tag's tarball and update `sha256` (`curl -sL <tarball url> | shasum -a 256`).
+3. Users update with `brew upgrade tapstick`.
