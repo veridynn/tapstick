@@ -1,8 +1,9 @@
 #!/bin/bash
 # Builds build/Tapstick.app (ad-hoc signed) with the Command Line Tools; no Xcode needed.
+# Extra arguments go to `swift build` (Homebrew passes --disable-sandbox).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-swift build -c release
+swift build -c release "$@"
 APP=build/Tapstick.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
