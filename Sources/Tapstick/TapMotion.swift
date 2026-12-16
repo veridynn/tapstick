@@ -56,6 +56,8 @@ final class TapMotion {
     private var top = TapPose.rest
     private var intensity: CGFloat = 0
     private var queued: [CGFloat] = []
+    /// Hits found while handling a click, reported by the next `step`.
+    private var carried: [CGFloat] = []
     private var pose = TapPose.rest
 
     init(preset: MotionPreset) { self.preset = preset }
@@ -65,7 +67,8 @@ final class TapMotion {
     /// Starts a tap. `intensity` (0…1) grows with click speed or count.
     /// A click while lifting smacks down at once, so fast clicking never lags.
     func trigger(intensity: CGFloat, at time: Double) {
-        _ = step(to: time)
+        // A hit that lands between the last frame and this click must still be reported.
+        carried += step(to: time).strikes
         switch phase {
         case .idle, .settle: begin(intensity, at: time)
         case .lift: enterStrike(at: time); queued.append(intensity)
@@ -75,7 +78,8 @@ final class TapMotion {
 
     /// Advances to `time`. Returns the pose and the intensities of taps that hit the screen.
     func step(to time: Double) -> (pose: TapPose, strikes: [CGFloat]) {
-        var strikes: [CGFloat] = []
+        var strikes = carried
+        carried = []
         while true {
             let t = time - phaseStart
             switch phase {

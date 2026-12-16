@@ -211,6 +211,11 @@ final class CursorController {
         let (pose, strikes) = motion.step(to: time)
         pointer.apply(pose)
         strikes.forEach { _ in strike() }
+        if motion.isIdle, !pendingTaps.isEmpty {
+            // Every click has hit by now; anything left would pin later effects to old spots.
+            pendingTaps.removeAll()
+            sound.cancel()
+        }
         if !moved, now - lastActivity > 1, motion.isIdle, leanSettled {
             link.isPaused = true
             lastTick = 0
