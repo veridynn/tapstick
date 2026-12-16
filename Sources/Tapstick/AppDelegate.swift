@@ -14,7 +14,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         statusItem.menu = menu
 
         cursor.onChange = { [weak self] in self?.updateIcon() }
-        HotKeys.shared.register(HotKeys.togglePointer) { [weak self] in self?.togglePointer() }
+        HotKeys.shared.action = { [weak self] in self?.togglePointer() }
+        HotKeys.shared.register(Prefs.shared.shortcut)
 
         if Prefs.shared.lastEnabled { cursor.enable() }
         updateIcon()
@@ -43,7 +44,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
 
-        let pointer = item("Show Hand Pointer", #selector(togglePointer), key: "t")
+        let pointer = item("Show Hand Pointer", #selector(togglePointer))
+        if let shortcut = HotKeys.shared.current {
+            pointer.keyEquivalent = shortcut.menuKey
+            pointer.keyEquivalentModifierMask = shortcut.menuModifiers
+        }
         pointer.state = cursor.isEnabled ? .on : .off
         menu.addItem(pointer)
 
@@ -78,7 +83,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func item(_ title: String, _ action: Selector, key: String = "") -> NSMenuItem {
         let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
-        if key == "t" { item.keyEquivalentModifierMask = [.control, .option, .command] }
         item.target = self
         return item
     }

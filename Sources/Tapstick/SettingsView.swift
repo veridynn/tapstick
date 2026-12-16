@@ -1,3 +1,4 @@
+import Carbon.HIToolbox
 import SwiftUI
 
 enum SettingsPane: String, CaseIterable {
@@ -191,7 +192,12 @@ struct SettingsView: View {
 
     @ViewBuilder private var shortcutsPage: some View {
         Section {
-            LabeledContent("Show or hide pointer") { KeyCap(HotKeys.togglePointer.label) }
+            LabeledContent {
+                ShortcutRecorder()
+            } label: {
+                Text("Show or hide pointer")
+                Text("Click the shortcut, then press new keys with ⌃, ⌥ or ⌘. Esc cancels.")
+            }
         }
     }
 }
@@ -251,5 +257,72 @@ private struct KeyCap: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 2)
             .background(.quaternary, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+    }
+}
+
+/// Records a new show/hide shortcut. The current one is paused meanwhile, so pressing it records it.
+private struct ShortcutRecorder: View {
+    @ObservedObject private var prefs = Prefs.shared
+    @ObservedObject private var recording = Recording.shared
+
+    var body: some View {
+        HStack(spacing: 8) {
+            if let problem = recording.problem {
+                Text(problem).font(.caption).foregroundStyle(.red)
+            }
+            if prefs.shortcut != .standard, !recording.isOn {
+                Button {
+                    if HotKeys.shared.register(.standard) { prefs.shortcut = .standard }
+                } label: {
+                    Image(systemName: "arrow.counterclockwise")
+                }
+                .buttonStyle(.borderless)
+                .help("Reset shortcut")
+                .accessibilityLabel("Reset shortcut")
+            }
+            Button(recording.isOn ? "Type shortcut…" : prefs.shortcut.label) {
+                recording.isOn ? recording.stop() : recording.start()
+            }
+            .font(.system(.body, design: .rounded).weight(.medium))
+            .accessibilityLabel(recording.isOn ? "Recording shortcut" : "Shortcut \(prefs.shortcut.label), change")
+        }
+    }
+
+    final class Recording: ObservableObject {
+        static let shared = Recording()
+        @Published private(set) var isOn = false
+        @Published private(set) var problem: String?
+        private var monitor: Any?
+
+        func start() {
+            problem = nil
+            isOn = true
+            HotKeys.shared.pause()
+            monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+                self?.handle(event)
+                return nil
+            }
+        }
+
+        func stop() {
+            if let monitor { NSEvent.removeMonitor(monitor) }
+            monitor = nil
+            isOn = false
+            HotKeys.shared.resume()
+        }
+
+        private func handle(_ event: NSEvent) {
+            if Int(event.keyCode) == kVK_Escape { return stop() }
+            guard let shortcut = HotKeys.Shortcut(event: event) else {
+                problem = "Use ⌃, ⌥ or ⌘ with a key."
+                return
+            }
+            stop()
+            if HotKeys.shared.register(shortcut) {
+                Prefs.shared.shortcut = shortcut
+            } else {
+                problem = "\(shortcut.label) is taken by another app."
+            }
+        }
     }
 }

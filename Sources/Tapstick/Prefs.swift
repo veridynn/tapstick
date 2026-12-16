@@ -48,6 +48,10 @@ final class Prefs: ObservableObject {
     @Published var soundOn: Bool { didSet { defaults.set(soundOn, forKey: "soundOn") } }
     @Published var volume: Double { didSet { defaults.set(volume, forKey: "volume") } }
     @Published var lastEnabled: Bool { didSet { defaults.set(lastEnabled, forKey: "lastEnabled") } }
+    /// Shows or hides the pointer.
+    @Published var shortcut: HotKeys.Shortcut {
+        didSet { defaults.set(try? JSONEncoder().encode(shortcut), forKey: "shortcut") }
+    }
 
     private init() {
         defaults.register(defaults: [
@@ -79,6 +83,8 @@ final class Prefs: ObservableObject {
         soundOn = defaults.bool(forKey: "soundOn")
         volume = defaults.double(forKey: "volume")
         lastEnabled = defaults.bool(forKey: "lastEnabled")
+        shortcut = defaults.data(forKey: "shortcut")
+            .flatMap { try? JSONDecoder().decode(HotKeys.Shortcut.self, from: $0) } ?? .standard
     }
 
     var style: TapStyle { pointer.styles.isEmpty ? .ripple : gloveStyle }

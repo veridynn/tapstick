@@ -28,7 +28,7 @@ open build/Tapstick.app
 ## Use
 
 - Menu bar icon: toggle the pointer, pointer and tap style, settings
-- `⌃⌥⌘T`: show or hide the pointer
+- `⌃⌥T`: show or hide the pointer (change it in Settings → Shortcuts)
 - `Tapstick --demo`: opens Settings and taps a few times (for testing without clicking)
 
 ## Develop
