@@ -4,17 +4,26 @@ A macOS menu bar app that swaps your cursor for a comic pointer that taps on eve
 
 ## Pointers
 
-- **Glove** on a fading stick, with three tap styles. Each style is an effect and a sound:
+- **Glove** on a fading stick, with four tap styles. Each style is an effect and a sound:
 
   | Style | Effect | Sound |
   |---|---|---|
   | Toon | smoke puff, spinning stars | boing |
   | Classic | impact ring, speed lines | wooden knock |
   | Comic | halftone starburst with POW!, BAM!, KA-POW! | punch |
+  | Splat | paint blots and drops | punch |
 
 - **Big Arrow**: ripples in the accent colour, soft tok.
 
 Effects grow the faster you click. The stick matches light or dark mode, or can be set to black or white in Settings.
+
+## Install
+
+```bash
+brew install --formula veridynn/tap/tapstick
+```
+
+Homebrew builds it on your Mac, so there is no security prompt. A prebuilt cask is also available; see [veridynn/homebrew-tap](https://github.com/veridynn/homebrew-tap).
 
 ## Build
 
