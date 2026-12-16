@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Tapstick pointer: Arrow, clean vector
+  Canvas 96 x 96 units, y down, pointing straight up.
+  hotspot: 48,4.50   (outer edge of the outline at the tip)
+  wrist: 48,92   (outer edge, centre of the end where the stick attaches)
+  Draw order: fill, details, outline. Recolour #fill freely.
+  Paths: outline is a STROKE (width 4, round caps/joins) on the fill contour; details are STROKES (width 3, round caps). 
+  Path data uses absolute M/L/C/Z only.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <path id="fill" data-tint="main" fill="#FFFFFF" d="M48 6.50C57.33 19.33 66.67 32.17 76 45C77.92 46.02 79 48.38 78.50 50.50C78.05 52.40 75.92 53.82 74 53.50C68.67 53.50 63.33 53.50 58 53.50C58 63.33 58 73.17 58 83C58.07 85.01 57.15 86.85 55.50 88C53.21 89.60 50.79 90 48 90C45.21 90 42.79 89.60 40.50 88C38.85 86.85 37.93 85.01 38 83C38 73.17 38 63.33 38 53.50C32.67 53.50 27.33 53.50 22 53.50C20.08 53.82 17.95 52.40 17.50 50.50C17 48.38 18.08 46.02 20 45C29.33 32.17 38.67 19.33 48 6.50Z"/>
+  <path id="details" fill="none" stroke="#151517" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M40.50 27C38.86 29.33 37.60 31.15 36 33.50C34.54 35.65 33.42 37.33 32 39.50"/>
+  <path id="outline" fill="none" stroke="#151517" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M48 6.50C57.33 19.33 66.67 32.17 76 45C77.92 46.02 79 48.38 78.50 50.50C78.05 52.40 75.92 53.82 74 53.50C68.67 53.50 63.33 53.50 58 53.50C58 63.33 58 73.17 58 83C58.07 85.01 57.15 86.85 55.50 88C53.21 89.60 50.79 90 48 90C45.21 90 42.79 89.60 40.50 88C38.85 86.85 37.93 85.01 38 83C38 73.17 38 63.33 38 53.50C32.67 53.50 27.33 53.50 22 53.50C20.08 53.82 17.95 52.40 17.50 50.50C17 48.38 18.08 46.02 20 45C29.33 32.17 38.67 19.33 48 6.50Z"/>
+</svg>
