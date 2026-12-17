@@ -62,3 +62,7 @@ Share the entire screen, not a single window, so others see the pointer.
 1. Tag the commit as `vX.Y.Z` and push the tag.
 2. In [veridynn/homebrew-tap](https://github.com/veridynn/homebrew-tap), point `Formula/tapstick.rb` at the new tag's tarball and update `sha256` (`curl -sL <tarball url> | shasum -a 256`).
 3. Users update with `brew upgrade tapstick`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
