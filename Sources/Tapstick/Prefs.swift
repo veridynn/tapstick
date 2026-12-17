@@ -54,6 +54,11 @@ final class Prefs: ObservableObject {
     }
 
     private init() {
+        // Settings saved before the bundle ID changed from local.tapstick.app come along once.
+        if let id = Bundle.main.bundleIdentifier, defaults.persistentDomain(forName: id) == nil,
+           let old = defaults.persistentDomain(forName: "local.tapstick.app") {
+            defaults.setPersistentDomain(old, forName: id)
+        }
         defaults.register(defaults: [
             "pointer": PointerKind.glove.rawValue,
             "gloveStyle": TapStyle.toon.rawValue,

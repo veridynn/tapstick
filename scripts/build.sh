@@ -10,5 +10,5 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp .build/release/Tapstick "$APP/Contents/MacOS/"
 cp Resources/Info.plist "$APP/Contents/"
 if [ -f Resources/AppIcon.icns ]; then cp Resources/AppIcon.icns "$APP/Contents/Resources/"; fi
-codesign --force --sign - --identifier local.tapstick.app "$APP"
+codesign --force --sign - --identifier com.veridynn.tapstick "$APP"
 echo "$APP"
