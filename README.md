@@ -20,10 +20,11 @@ Effects grow the faster you click. The stick matches light or dark mode, or can 
 ## Install
 
 ```bash
+brew trust veridynn/tap
 brew install --formula veridynn/tap/tapstick
 ```
 
-Homebrew builds it on your Mac, so there is no security prompt. A prebuilt cask is also available; see [veridynn/homebrew-tap](https://github.com/veridynn/homebrew-tap).
+Homebrew only loads apps from taps you trust, hence the first line. It then builds Tapstick on your Mac, so there is no security prompt. A prebuilt cask is also available; see [veridynn/homebrew-tap](https://github.com/veridynn/homebrew-tap).
 
 ## Build
 
